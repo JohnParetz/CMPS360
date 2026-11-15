@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Course Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Student Course Manager</h1>
+        <p>View and manage available courses.</p>
+    </header>
+
+    <main>
+
+        <!-- Course statistics -->
+        <div class="dashboard">
+
+            <div class="stat">
+                <h3>Total Courses</h3>
+                <p id="totalCourses">0</p>
+            </div>
+
+            <div class="stat">
+                <h3>Total Credits</h3>
+                <p id="totalCredits">0</p>
+            </div>
+
+            <div class="stat">
+                <h3>Average Credits</h3>
+                <p id="averageCredits">0</p>
+            </div>
+
+        </div>
+
+        <!-- Course table -->
+        <section>
+
+            <div class="section-header">
+                <h2>Course Directory</h2>
+                <button onclick="loadCourses()">Refresh List</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Code</th>
+                            <th>Course Title</th>
+                            <th>Credits</th>
+                            <th>Instructor</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="courseTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Add and edit courses -->
+        <section>
+
+            <h2 id="formTitle">Add a New Course</h2>
+
+            <form id="courseForm">
+
+                <div class="form-fields">
+
+                    <label>
+                        Course Code
+                        <input type="text" id="code"
+                            placeholder="CMPS480" required>
+                    </label>
+
+                    <label>
+                        Course Title
+                        <input type="text" id="title"
+                            placeholder="Mobile Application Development" required>
+                    </label>
+
+                    <label>
+                        Credits (1-6)
+                        <input type="number" id="credits"
+                            min="1" max="6" value="3" required>
+                    </label>
+
+                    <label>
+                        Instructor
+                        <input type="text" id="instructor"
+                            placeholder="Professor Smith" required>
+                    </label>
+
+                </div>
+
+                <button type="submit" id="saveButton">
+                    Create Course
+                </button>
+
+                <button type="button" class="secondary"
+                    onclick="resetForm()">
+                    Clear
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        API build with C# and ASP.NET Core
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
